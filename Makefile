@@ -27,15 +27,12 @@ restore-home: ## Run restic restore in-place for home machines. Do not overwrite
 	# https://restic.readthedocs.io/en/latest/050_restore.html#restoring-in-place
 	restic -r $(shell pass fishi0x01/Backups/restic/home/repo-url) --verbose=2 restore latest --target / --overwrite if-newer
 
-setup-secrets: ## Fetch keybase private repos - requires keybase installed and logged in
-	mkdir -p ~/Workspaces/keybase/
-	git clone keybase://private/fishi0x01/pass ~/Workspaces/keybase/pass || true
-	git clone keybase://private/fishi0x01/pentest ~/Workspaces/keybase/pentest || true
-	git clone keybase://private/fishi0x01/configs ~/Workspaces/keybase/configs || true
-	git clone keybase://private/fishi0x01/cv ~/Workspaces/keybase/cv || true
-	git clone keybase://private/fishi0x01/obsidian ~/Workspaces/keybase/obsidian || true
-	ln -sfn ${HOME}/Workspaces/keybase/pass ${HOME}/.password-store
-	ln -sfn ${HOME}/Workspaces/keybase/configs/ssh ${HOME}/.ssh/config
+setup-secrets: ## Fetch private repos - requires home network (homegit) and GPG key for SSH
+	mkdir -p ~/Workspaces/homegit/
+	git clone ssh://git@192.168.178.171:2222/git/password-store.git ~/.password-store || true
+	git clone ssh://git@192.168.178.171:2222/git/configs.git ~/Workspaces/homegit/configs || true
+	git clone ssh://git@192.168.178.171:2222/git/cv.git ~/Workspaces/homegit/cv || true
+	ln -sfn ${HOME}/Workspaces/homegit/configs/ssh ${HOME}/.ssh/config
 
 test-fedora44: ## Test fedora44 setup in a docker container
 	docker build -t test-fedora44:latest -f test/Dockerfile.fedora44 .

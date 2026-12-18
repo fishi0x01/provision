@@ -4,8 +4,7 @@
 ./ansible/install/fedoraX.sh
 make install-dotfiles
 make ansible-fedora
-run_keybase
-make setup-secrets
+make setup-secrets   # needs home network (homegit) and GPG key for SSH
 mise install
 ```
 
